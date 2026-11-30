@@ -118,7 +118,7 @@ The comparison has a rounded arch top (`46% 46%`) and modest bottom corners: 18p
 
 The Android header action is an outlined purple pill linking to the download section. It receives a lavender fill on hover; mobile padding is 11px/15px with a minimum height of 44px. Links and summaries have a purple 3px focus outline with 6px offset.
 
-Use the actual official Korean Google Play SVG, retaining its original colors and proportions. Its desktop width is 191px (57px HTML height); at 360px and below the CSS width becomes 180px. The user requested removing adjacent release-status labels. The current configuration has an empty store URL: badge activation shows a polite live notice for 5500ms, with Escape dismissal, and opens no tab. Only a validated HTTPS `play.google.com/store/apps/details` URL with an `id` activates the external destination. Do not imply the app is already released.
+Use `google-play-button.svg`: the user requested a Google Play-only button without the Korean download wording. It retains the original multicolor icon and Google Play lettering paths, repositioned in the black outlined button. This is a customized button, not the unchanged official Korean download badge, whose source file is retained separately. Desktop width is 191px; at 360px and below it becomes 180px. Adjacent release-status labels remain removed. The current configuration has an empty store URL: activation shows a polite live notice for 5500ms, with Escape dismissal, and opens no tab. Only a validated HTTPS `play.google.com/store/apps/details` URL with an `id` activates the external destination. Do not imply the app is already released.
 
 ### Comparison
 
@@ -145,5 +145,5 @@ Retain the focus-revealed skip link, semantic headings and landmarks, image desc
 
 ### Don't:
 - **Don't** fabricate download counts, reviews, release dates or supported features.
-- **Don't** distort or recolor the official Play badge.
+- **Don't** distort or recolor the Google Play icon or wordmark paths.
 - **Don't** activate an empty store address or promise installation before release.

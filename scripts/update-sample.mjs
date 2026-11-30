@@ -24,6 +24,11 @@ await browserTask(async({send,evaluate,navigate,pause,errors})=>{
     s.eyes.color=shadows.find(c=>c.name==='샴페인')||shadows[24];s.eyes.intensity=32;
     s.eyes.liner=true;s.eyes.linerColor=MakeupPalettes.liner[1];s.eyes.linerThickness=32;s.eyes.linerLength=26;s.eyes.linerIntensity=55;
     s.hair.color=hairs.find(c=>c.name==='로즈 브라운');s.hair.intensity=48;
+    s.eyes.lensColor=MakeupPalettes.lens.find(c=>c.name==='허니 브라운');s.eyes.lensIntensity=48;s.eyes.lensRing=18;
+    if(!livePhoto.lensAvailable)throw new Error('Iris detection unavailable for supplied portrait');
+    const outer=livePhoto.points[263],inner=livePhoto.points[362];
+    const eyeWidth=Math.hypot(outer.x-inner.x,outer.y-inner.y);
+    s.foundation.moles=[{x:(inner.x+(outer.x-inner.x)*.72)/livePhoto.base.width,y:(inner.y+(outer.y-inner.y)*.72+eyeWidth*.48)/livePhoto.base.height,size:25}];
     state=s;activeTab='lip';originalMode=false;comparisonMode=false;render();
     const canvas=document.createElement('canvas');livePhoto.render(canvas,state);
     return {png:canvas.toDataURL('image/png').split(',')[1],state:JSON.parse(JSON.stringify(state)),width:canvas.width,height:canvas.height};

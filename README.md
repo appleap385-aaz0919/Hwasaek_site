@@ -66,5 +66,8 @@ window.HWASAEK_CONFIG={
 - `social.png`: 위 실제 결과와 브랜드를 사용한 HTML 화면을 Chrome에서 1200×630으로 캡처한 공유 이미지.
 - `heading.ttf`: Google Fonts Gowun Batang 700, 필요한 한국어 제목 글자만 포함. SIL Open Font License는 `assets/OFL-GowunBatang.txt`에 동봉.
 - `google-play-ko.svg`: Google Partner Marketing Hub의 최신 한국어 공식 배지 `Badge_GetItOnGP_kokr_Digital_Fullcolor_GooglePlay`, 2026-11-30 다운로드. 원본 비율과 색상 유지. Google Play 및 로고는 Google LLC의 상표.
+- `google-play-button.svg`: 사용자 요청에 따라 다운로드 문구를 제외하고 Google Play 로고·영문 경로를 재배치한 맞춤 버튼. 위 공식 한국어 배지 원본은 별도로 보존합니다.
+
+샘플 적용 후 이미지에는 실제 렌더러의 허니 브라운 렌즈(강도 48%, 테두리 18%)와 화면 오른쪽 눈 아래 포인트 점 1개를 추가했습니다. 원본 이미지에는 적용하지 않았습니다. 모바일 방패 아이콘은 flex 중앙 정렬로 고정하고 모든 검증 너비에서 배경 원 중심과 아이콘 중심이 일치하는지 검사합니다.
 
 공식 기준: [Google Play 배지](https://partnermarketinghub.withgoogle.com/brands/google-play/google-play/lockups-icons-badges/), [Google SEO 시작 가이드](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), [네이버 검색 최적화 안내](https://searchadvisor.naver.com/guide/seo-basic-intro).

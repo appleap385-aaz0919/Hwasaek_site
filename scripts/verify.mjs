@@ -23,6 +23,8 @@ await browserTask(async({send,evaluate,navigate,errors,pause})=>{
     assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true,'Page overflow at '+width);
     assert.equal(await evaluate("document.fonts.check('700 32px HwasaekHeading')"),true,'Heading font');
     assert.equal(await evaluate("[...document.images].every(i=>i.complete&&i.naturalWidth>0)"),true);
+    assert.equal(await evaluate("(()=>{const a=document.querySelector('.privacy-symbol').getBoundingClientRect(),b=document.querySelector('.privacy-symbol svg').getBoundingClientRect();return Math.abs((a.left+a.width/2)-(b.left+b.width/2))<1&&Math.abs((a.top+a.height/2)-(b.top+b.height/2))<1})()"),true,'Shield centered inside circle');
+    assert.equal(await evaluate("[...document.querySelectorAll('[data-play-link] img')].every(i=>i.alt==='Google Play'&&i.src.endsWith('google-play-button.svg'))"),true,'Google Play only button');
     assert.equal(await evaluate("[...document.querySelectorAll('[data-play-link]')].every(a=>!a.hasAttribute('href')&&a.target==='_blank'&&a.rel.includes('noopener'))"),true,'Blank store configuration');
     await evaluate("document.querySelector('[data-play-link]').click()");
     assert.equal(await evaluate("document.getElementById('release-notice').hidden"),false,'Release feedback');

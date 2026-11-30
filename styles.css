@@ -18,7 +18,7 @@ summary{font-size:1.0625rem;padding-block:24px}
 .hero-note,.sample-note,.hero-demo figcaption,.app-figure figcaption,.feature-tags,.color-note,.privacy-section .privacy-detail,.footer-links,.site-footer>p,.photo-label{font-size:.875rem;line-height:1.75}
 .feature-tags{margin-top:14px}.footer-links{gap:24px}.hero-demo figcaption{flex-wrap:wrap;gap:5px}
 .comparison input{touch-action:none;user-select:none;-webkit-user-select:none}
-.privacy-symbol{width:160px;height:160px;border-radius:50%;background:var(--lavender);margin-inline:auto}
+.privacy-symbol{display:flex;align-items:center;justify-content:center;width:160px;height:160px;border-radius:50%;background:var(--lavender);margin-inline:auto}
 .privacy-symbol svg{width:102px;height:116px;color:var(--purple);stroke-width:2.8}
 .privacy-symbol svg path:first-child{fill:#e2d1f4}.privacy-symbol svg path:last-child{stroke-width:4}
 @media(max-width:1000px){.section-intro{align-items:start}.section-intro p{max-width:31ch}.hero-copy h1{font-size:clamp(2.5rem,4.5vw,3rem)}}
