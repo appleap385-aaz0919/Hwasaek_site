@@ -38,6 +38,10 @@ window.HWASAEK_CONFIG={
 
 ## SEO와 검색 등록
 
+현재 홍보 사이트는 출시 전 검토용으로 `noindex,follow`를 적용했습니다. 홈·개인정보 처리방침·이용약관 HTML에 robots 메타 태그를 넣고, Vercel의 모든 응답에는 X-Robots-Tag 헤더도 적용합니다. GitHub Pages는 HTML 메타 태그로 검색을 제외합니다. 주소로는 계속 접속할 수 있습니다. robots.txt는 크롤링을 허용해 검색엔진이 noindex 지시를 읽도록 유지합니다. 기존 체험 서비스의 광고 승인 설정은 변경하지 않습니다.
+
+앱 공개 후에는 설치 URL 연결 → 세 HTML의 robots를 `index,follow,max-image-preview:large`로 변경 → vercel.json의 X-Robots-Tag 삭제 → 커밋·푸시 및 두 배포 확인 → Google Search Console·네이버 소유 확인과 사이트맵 제출 순서로 전환합니다. 이미 수집된 검색 결과가 있다면 제외 반영에는 재수집 시간이 필요합니다.
+
 핵심 설명과 FAQ는 정적 HTML이므로 JavaScript 없이도 크롤링할 수 있습니다. 한국어 제목·설명, 하나의 H1과 섹션별 제목, 이미지 대체 텍스트, canonical, Open Graph/Twitter 공유 이미지, WebSite/SoftwareApplication JSON-LD, robots.txt 및 sitemap.xml을 제공합니다. 앱 가격·평가를 꾸며 넣지 않았으므로 앱 리치 결과 노출을 보장하지 않습니다. FAQ 리치 결과를 약속하지 않습니다.
 
 대표 검색 주소는 Vercel이며 GitHub Pages는 같은 Vercel canonical을 사용하는 보조 주소입니다. 도메인을 바꾸면 HTML·정책 페이지·사이트맵·robots.txt·JSON-LD·공유 이미지 URL을 함께 바꿉니다. 소유 확인용 실제 토큰이 없으므로 임의의 Google/Naver 확인 태그는 넣지 않았습니다.
