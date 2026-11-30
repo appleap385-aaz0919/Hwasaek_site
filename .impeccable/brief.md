@@ -25,3 +25,5 @@ SIGNATURE: 키보드와 터치로 조작 가능한 원본/적용 후 비교 슬�
 CONTENT / CONSTRAINTS: 기능·로컬 사진 처리·광고 저장 안내는 기존 코드와 사용자 지시에 근거한다. 스토어 링크는 공백이며 활성화 시 HTTPS Google Play 앱 상세 URL만 허용하고 새 창+noopener를 적용한다. iOS 및 웹 체험 링크와 GitHub 주소는 방문자 UI에 노출하지 않는다. 허구 후기·수치·평점·가격·출시일을 넣지 않는다. 앱 심사 및 기존 AdSense 사이트를 변경하지 않는다.
 
 REFERENCES: 기존 assets/logo.svg와 styles.css의 보라색 #5b21b6 및 실제 Android 캡처를 브랜드 근거로 사용. https://www.perfectcorp.com/consumer/apps/ymk 에서 앱 기능·실제 시각 자료·FAQ·설치 CTA의 읽기 순서를 확인했으며 문구·이미지·사용자 평가를 복사하지 않았다. Google 공식 배지 https://partnermarketinghub.withgoogle.com/brands/google-play/google-play/lockups-icons-badges/ 에서 한국어 최신 SVG를 다운로드했다. 최소 높이 28px·주변 여백·원본 색상과 비율 유지 규칙을 확인했다. Google Search Central과 네이버 Search Advisor의 제목·본문·소유 확인·robots·sitemap 안내에 따라 SEO를 구성한다.
+
+최종 사용자 수정: 샘플의 인위적인 점은 전부 제거한다. 샘플 사진·편집 화면·공유 이미지 및 방문자용 점 관련 문구를 삭제하며 렌즈와 나머지 메이크업은 유지한다.
