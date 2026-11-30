@@ -26,12 +26,21 @@ await browserTask(async({send,evaluate,navigate,pause,errors})=>{
     s.hair.color=hairs.find(c=>c.name==='로즈 브라운');s.hair.intensity=48;
     s.eyes.lensColor=MakeupPalettes.lens.find(c=>c.name==='허니 브라운');s.eyes.lensIntensity=48;s.eyes.lensRing=18;
     if(!livePhoto.lensAvailable)throw new Error('Iris detection unavailable for supplied portrait');
-    const outer=livePhoto.points[263],inner=livePhoto.points[362];
+    const outer=livePhoto.points[33],inner=livePhoto.points[133];
     const eyeWidth=Math.hypot(outer.x-inner.x,outer.y-inner.y);
-    s.foundation.moles=[{x:(inner.x+(outer.x-inner.x)*.72)/livePhoto.base.width,y:(inner.y+(outer.y-inner.y)*.72+eyeWidth*.48)/livePhoto.base.height,size:25}];
+    s.foundation.moles=[{x:(outer.x+(inner.x-outer.x)*.22)/livePhoto.base.width,y:(outer.y+(inner.y-outer.y)*.22+eyeWidth*.5)/livePhoto.base.height,size:30}];
+    // Keep the app's own mark rendering, blending only its difference to soften it.
+    const originalRender=livePhoto.render.bind(livePhoto);
+    livePhoto.render=(target,settings)=>{
+      originalRender(target,settings);
+      if(!settings.foundation.moles.length)return;
+      const withoutMark=document.createElement('canvas');
+      originalRender(withoutMark,{...settings,foundation:{...settings.foundation,moles:[]}});
+      const ctx=target.getContext('2d');ctx.save();ctx.globalAlpha=.38;ctx.drawImage(withoutMark,0,0);ctx.restore();
+    };
     state=s;activeTab='lip';originalMode=false;comparisonMode=false;render();
     const canvas=document.createElement('canvas');livePhoto.render(canvas,state);
-    return {png:canvas.toDataURL('image/png').split(',')[1],state:JSON.parse(JSON.stringify(state)),width:canvas.width,height:canvas.height};
+    return {png:canvas.toDataURL('image/png').split(',')[1],state:JSON.parse(JSON.stringify(state)),markOpacity:.62,width:canvas.width,height:canvas.height};
   })()`);
   await writeFile('assets/after.png',Buffer.from(result.png,'base64'));delete result.png;
   await evaluate("document.getElementById('toast').classList.remove('visible');window.scrollTo(0,0);new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))");await pause(1200);
