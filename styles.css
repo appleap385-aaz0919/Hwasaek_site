@@ -8,4 +8,40 @@
 @media(max-width:360px){.hero .download-group{flex-direction:column}.hero-copy h1{font-size:2.05rem}.hero{gap:30px}.hero-description{font-size:.8rem}.site-footer{align-items:start}.footer-links{width:100%;gap:20px}.play-link,.play-link img{width:180px;min-width:180px}.hero-demo figcaption{font-size:.65rem}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 
-.brand small{font-size:11px}.sample-note,.app-figure figcaption,.feature-tags,.color-note,.privacy-section .privacy-detail,.hero-note{font-size:.75rem}.footer-links{font-size:.75rem;flex-wrap:wrap}.site-header{min-height:100px;height:auto;flex-wrap:wrap;padding-block:20px}.site-footer>p{color:#756880}@media(max-width:760px){.site-header{min-height:80px;padding-block:16px}.brand small{font-size:11px}.hero-note,.sample-note,.app-figure figcaption,.feature-tags,.color-note,.privacy-section .privacy-detail{font-size:.75rem}.footer-links{font-size:.75rem}}
+/* Reading scale: readable descriptions on phones as well as larger screens. */
+.site-header nav,.header-action{font-size:1rem}
+.hero-description{font-size:1.125rem;line-height:1.85}
+.section-intro p,.feature-list p,.steps p,.privacy-section p,.download-section p{font-size:1.0625rem;line-height:1.85}
+.feature-list h3,.steps h3{font-size:1.3rem;line-height:1.55}
+summary{font-size:1.0625rem;padding-block:24px}
+.faq-list details p,.legal p,.legal li{font-size:1rem;line-height:1.9}
+.hero-note,.sample-note,.hero-demo figcaption,.app-figure figcaption,.feature-tags,.color-note,.privacy-section .privacy-detail,.footer-links,.site-footer>p,.photo-label{font-size:.875rem;line-height:1.75}
+.feature-tags{margin-top:14px}.footer-links{gap:24px}.hero-demo figcaption{flex-wrap:wrap;gap:5px}
+.comparison input{touch-action:none;user-select:none;-webkit-user-select:none}
+.privacy-symbol{width:160px;height:160px;border-radius:50%;background:var(--lavender);margin-inline:auto}
+.privacy-symbol svg{width:102px;height:116px;color:var(--purple);stroke-width:2.8}
+.privacy-symbol svg path:first-child{fill:#e2d1f4}.privacy-symbol svg path:last-child{stroke-width:4}
+@media(max-width:1000px){.section-intro{align-items:start}.section-intro p{max-width:31ch}.hero-copy h1{font-size:clamp(2.5rem,4.5vw,3rem)}}
+@media(max-width:760px){
+  .header-action{font-size:.875rem}.hero-description{font-size:1rem}.hero-description br{display:none}
+  .hero-description{max-width:32ch;margin-inline:auto}
+  .section-intro p,.feature-list p,.steps p,.privacy-section p,.download-section p{font-size:1rem}
+  .section-intro p{max-width:none}.feature-list h3,.steps h3{font-size:1.2rem}
+  .hero-note,.sample-note,.hero-demo figcaption,.app-figure figcaption,.feature-tags,.color-note,.privacy-section .privacy-detail,.footer-links,.site-footer>p{font-size:.875rem}
+  .hero-demo figcaption{font-size:.875rem}.color-note{margin-top:22px;line-height:1.8}
+  .privacy-symbol{width:100px;height:100px;margin-inline:0}.privacy-symbol svg{width:64px;height:73px}
+  .privacy-section h2{font-size:clamp(1.8rem,7vw,2.1rem)}
+  summary{font-size:1rem;gap:12px}.faq-list details p{font-size:1rem;padding-right:0}
+  .footer-links a{min-height:44px;display:inline-flex;align-items:center}.footer-links{gap:16px}
+}
+
+.brand small{font-size:11px}
+.sample-colors{background:var(--lavender);padding-block:30px}
+.sample-colors h2{font:700 1.125rem/1.6 "Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:0}
+.sample-color-list{list-style:none;padding:0;margin:20px 0 16px;display:flex;flex-wrap:wrap;gap:22px 38px}
+.sample-color-list li{display:flex;align-items:center;gap:11px;min-width:135px}
+.sample-color-list i{width:32px;height:32px;border-radius:50%;background:var(--swatch);border:1px solid #2c203c20;flex-shrink:0}
+.sample-color-list span{font-size:.875rem;line-height:1.7;color:#675273}
+.sample-color-list strong{display:block;font-size:1rem;color:var(--ink);font-weight:600}
+.sample-colors p{font-size:.875rem;color:#675273;line-height:1.8}
+@media(max-width:760px){.sample-color-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}.sample-color-list li{min-width:0;gap:9px}.sample-color-list i{width:28px;height:28px}.sample-color-list strong{font-size:.9375rem;word-break:keep-all}.sample-color-list span{overflow-wrap:anywhere}}

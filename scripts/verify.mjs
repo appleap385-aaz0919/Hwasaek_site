@@ -7,6 +7,8 @@ const html=await(await fetch(base)).text();
 assert.match(html,/<html lang="ko"/);assert.equal((html.match(/<h1[\s>]/g)||[]).length,1);
 assert.match(html,/<meta name="description"/);assert.match(html,/<link rel="canonical"/);
 assert(!html.includes('aggregateRating'));assert(!html.includes('href=""'));assert(!html.includes('github.com'));assert(!html.includes('hwasaek.vercel.app'));
+assert(!html.includes('사진을 저장할 때 광고를 봐야 하나요?'));assert(!html.includes('Android 출시 준비 중'));
+assert(html.includes('샘플에 적용한 색상'));assert(!html.includes('???'));
 for(const file of ['robots.txt','sitemap.xml','privacy.html','terms.html','assets/social.png','assets/google-play-ko.svg'])assert.equal((await fetch(new URL(file,base))).status,200,file);
 const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);assert(schema['@graph'].some(item=>item['@type']==='SoftwareApplication'));
 const results=[];
@@ -30,6 +32,17 @@ await browserTask(async({send,evaluate,navigate,errors,pause})=>{
     await send('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
     assert.equal(await evaluate("Number(document.getElementById('compare-slider').value)"),51);
     assert.equal(await evaluate("document.getElementById('comparison').style.getPropertyValue('--split')"),'51%');
+    if(width<768){
+      await evaluate("document.getElementById('comparison').scrollIntoView({block:'center',behavior:'instant'})");
+      const box=await evaluate("(()=>{const r=document.getElementById('comparison').getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height}})()");
+      const y=Math.min(height-30,box.y+box.height*.68),from=box.x+box.width*.5,to=box.x+box.width*.78;
+      await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:from,y}]});
+      for(let step=1;step<=6;step++)await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:from+(to-from)*step/6,y}]});
+      await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+      assert(Math.abs(await evaluate("Number(document.getElementById('compare-slider').value)")-78)<=2,'Actual mobile touch drag reaches requested position');
+      assert.equal(await evaluate("getComputedStyle(document.querySelector('.feature-list p')).fontSize"),'16px');
+      assert.equal(await evaluate("[...document.querySelectorAll('.sample-color-list li')].every(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth})"),true,'Sample colors fully visible');
+    }
     await evaluate("document.querySelector('summary').click()");assert.equal(await evaluate("document.querySelector('details').open"),true);
     await evaluate("document.querySelector('summary').click();const s=document.getElementById('compare-slider');s.value=50;s.dispatchEvent(new Event('input'));document.activeElement.blur();window.scrollTo(0,0)");
     await pause(100);const metrics=await send('Page.getLayoutMetrics');

@@ -3,6 +3,14 @@
   const slider=document.getElementById('compare-slider'),comparison=document.getElementById('comparison');
   const updateComparison=()=>{comparison.style.setProperty('--split',slider.value+'%');slider.setAttribute('aria-valuetext',`원본 ${slider.value}%, 적용 후 ${100-Number(slider.value)}%`);};
   slider.addEventListener('input',updateComparison);updateComparison();
+  // A transparent native range only drags its invisible thumb on some phones.
+  // Map the whole image to the comparison value while retaining keyboard input.
+  let dragging=false;
+  const moveComparison=event=>{const bounds=comparison.getBoundingClientRect();slider.value=String(Math.round(Math.max(0,Math.min(100,(event.clientX-bounds.left)/bounds.width*100))));updateComparison();};
+  slider.addEventListener('pointerdown',event=>{if(event.button!==0)return;event.preventDefault();dragging=true;slider.setPointerCapture(event.pointerId);slider.focus({preventScroll:true});moveComparison(event);});
+  slider.addEventListener('pointermove',event=>{if(dragging){event.preventDefault();moveComparison(event);}});
+  const stopComparison=()=>{dragging=false;};
+  slider.addEventListener('pointerup',stopComparison);slider.addEventListener('pointercancel',stopComparison);slider.addEventListener('lostpointercapture',stopComparison);
   const configured=window.HWASAEK_CONFIG?.playStoreUrl||'';
   let storeUrl='';
   try{const url=new URL(configured);if(url.protocol==='https:'&&url.hostname==='play.google.com'&&url.pathname==='/store/apps/details'&&url.searchParams.get('id'))storeUrl=url.href;}catch{}

@@ -53,14 +53,16 @@ window.HWASAEK_CONFIG={
 
 ## 검증 기록 · 2026-11-30
 
+샘플 교체 후 320·375·440·768·1440px에서 다시 검사했습니다. 모바일에서는 CDP의 실제 touchStart/touchMove/touchEnd로 전후 비교선을 이동했고, 적용 색상 항목의 화면 내 배치와 16px 본문을 확인했습니다. 사용자가 제공한 사진을 실제 렌더러로 처리했으며 눈썹과 피부색은 원본 그대로입니다. 광고 FAQ 및 배지 옆 출시 준비 문구를 제거하고, 설명 글자·방패를 보강했습니다. 독립 검토의 디자인 문서 수정 항목도 해결 판정을 받았습니다.
+
 문법 검사와 정적 빌드가 통과했으며 로컬과 Vercel 실제 배포 주소 모두에서 위 5개 너비의 Chrome 브라우저 검사가 통과했습니다. 실제 Play 주소는 공백으로 유지합니다. 새 창 동작은 출시 후 URL을 넣었을 때 생성되는 링크 속성과 스크립트 초기화를 검사한 것이며, 미공개 스토어에 실제 설치를 진행한 검사는 아닙니다. 키보드 전후 비교·FAQ·출시 안내·잘못된 외부 주소 거부·이미지/폰트 로드·canonical/JSON-LD/robots/sitemap을 검사했습니다. 독립 화면 검토의 자간 및 근거 문서 수정 사항 2개는 재검토에서 모두 해결 판정을 받았습니다. 실제 iPhone/Safari·Galaxy/Samsung Internet 및 스크린리더 검사는 이번 범위에 포함하지 않았습니다. 검색엔진 계정의 소유 확인·사이트맵 제출·색인 반영은 아직 수행하지 않았습니다.
 
 ## 이미지·폰트 출처
 
 - `logo.svg`: 기존 화색 프로젝트의 서비스 로고.
-- `before.webp`: 기존 샘플 인물 `assets/sample-portrait.png`.
-- `after.webp`: 기존 실제 렌더러 내보내기 `screenshots/real-makeup.png`.
-- `app-screen.webp`: Android 실제 실행 캡처 `screenshots/android/preload-toggle/android-editor.png`.
+- `before.webp`: 사용자가 제공한 홍보용 인물 사진 `manager-avatar-1024_crop.png`.
+- `after.webp`: 제공된 사진을 기존 화색 얼굴 분석·메이크업 렌더러로 처리한 실제 결과.
+- `app-screen.webp`: 제공된 사진을 적용한 실제 웹 편집 화면. Android 앱과 편집 기능을 공유하며, 네이티브 Android 캡처는 아닙니다.
 - `social.png`: 위 실제 결과와 브랜드를 사용한 HTML 화면을 Chrome에서 1200×630으로 캡처한 공유 이미지.
 - `heading.ttf`: Google Fonts Gowun Batang 700, 필요한 한국어 제목 글자만 포함. SIL Open Font License는 `assets/OFL-GowunBatang.txt`에 동봉.
 - `google-play-ko.svg`: Google Partner Marketing Hub의 최신 한국어 공식 배지 `Badge_GetItOnGP_kokr_Digital_Fullcolor_GooglePlay`, 2026-11-30 다운로드. 원본 비율과 색상 유지. Google Play 및 로고는 Google LLC의 상표.

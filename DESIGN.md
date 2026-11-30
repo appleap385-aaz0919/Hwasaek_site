@@ -30,11 +30,11 @@ typography:
     fontSize: "1rem"
     lineHeight: 1.85
   feature-title:
-    fontSize: "1.23rem"
+    fontSize: "1.3rem"
     lineHeight: 1.5
     letterSpacing: "-0.035em"
   caption:
-    fontSize: "0.75rem"
+    fontSize: "0.875rem"
 rounded:
   surface: "24px"
   pill: "100px"
@@ -96,7 +96,7 @@ Paper is the page canvas; ink and muted purple-gray carry text. The line token s
 
 The bundled `assets/heading.ttf` is the GowunBatang subset exposed as `HwasaekHeading`, loaded at weight 700 with `font-display: swap`. Only h1/h2 use it; body text uses the system Korean sans stack. Noto Sans KR is named as a fallback but is not downloaded by this site.
 
-The frontmatter captures the desktop hierarchy. At widths up to 1000px, the hero becomes 3rem; up to 760px it uses `clamp(2.15rem, 7.8vw, 3rem)` with line-height 1.45; up to 360px it becomes 2.05rem. Section headings have observed per-section overrides. Body copy is generally 0.83–1rem, with hero copy 0.87rem on mobile. The final stylesheet overrides keep supporting notes and footer links at 0.75rem across sizes; the brand's Latin line is 11px. Preserve Korean word boundaries and allow long strings to wrap.
+The frontmatter captures the desktop hierarchy. Up to 1000px the hero uses `clamp(2.5rem,4.5vw,3rem)`; up to 760px it uses `clamp(2.15rem,7.8vw,3rem)` with line-height 1.45; up to 360px it becomes 2.05rem. Desktop hero copy is 18px, descriptions 17px and FAQ answers 16px. Mobile descriptions and FAQ text are 16px. Supporting notes, photo labels and footer links are 14px; the brand's Latin line remains 11px. Preserve Korean word boundaries and allow long strings to wrap.
 
 ## Layout
 
@@ -118,15 +118,15 @@ The comparison has a rounded arch top (`46% 46%`) and modest bottom corners: 18p
 
 The Android header action is an outlined purple pill linking to the download section. It receives a lavender fill on hover; mobile padding is 11px/15px with a minimum height of 44px. Links and summaries have a purple 3px focus outline with 6px offset.
 
-Use the actual official Korean Google Play SVG, retaining its original colors and proportions. Its desktop width is 191px (57px HTML height); at 360px and below the CSS width becomes 180px. Keep the adjacent release status. The current configuration has an empty store URL: badge activation shows a polite live notice for 5500ms, with Escape dismissal, and opens no tab. Only a validated HTTPS `play.google.com/store/apps/details` URL with an `id` activates the external destination and updates status copy. Do not imply the app is already released.
+Use the actual official Korean Google Play SVG, retaining its original colors and proportions. Its desktop width is 191px (57px HTML height); at 360px and below the CSS width becomes 180px. The user requested removing adjacent release-status labels. The current configuration has an empty store URL: badge activation shows a polite live notice for 5500ms, with Escape dismissal, and opens no tab. Only a validated HTTPS `play.google.com/store/apps/details` URL with an `id` activates the external destination. Do not imply the app is already released.
 
 ### Comparison
 
-Layer the actual before/after images under an invisible native range input (0–100, initial 50). A white divider and 48px circular handle show the split. Touch and keyboard operate the same input; value text announces both percentages. The whole comparison gets a 4px purple outline on keyboard focus. Retain the visible original/applied labels, instruction and sample-image disclosure.
+Layer the actual before/after images under an invisible native range input (0–100, initial 50). A white divider and 48px circular handle show the split. Pointer capture maps the entire image to the range value; `touch-action:none` prevents scrolling during a drag. Keyboard input remains native and value text announces both percentages. The whole comparison gets a 4px purple outline on keyboard focus. Retain the visible original/applied labels, instruction and sample-image disclosure. Below it, list actual applied shade names and colors with wrapping desktop layout and two columns on mobile. Disclose unchanged brows and skin.
 
 ### App image and steps
 
-The actual Android screenshot sits inside the phone frame, capped at 305px desktop and 250px mobile. Numbered steps use a 30px outlined circle; the three desktop columns become a vertical sequence with the circle beside the text.
+The actual shared web editor screenshot with the user-supplied portrait sits inside the phone frame, capped at 305px desktop and 250px mobile. Do not label it as a native Android capture. Numbered steps use a 30px outlined circle; the three desktop columns become a vertical sequence with the circle beside the text. The privacy shield uses a lavender circle, tinted shield fill, 2.8px outline and 4px check stroke; its surround is 160px desktop and 100px mobile.
 
 ### FAQ and navigation
 
