@@ -1,0 +1,149 @@
+---
+name: HWASAEK
+description: The existing purple Hwasaek identity, grounded in actual app imagery.
+colors:
+  purple: "#5b21b6"
+  ink: "#2c203c"
+  muted: "#756880"
+  lavender: "#f2eafa"
+  paper: "#fffcff"
+  line: "#e6deec"
+  how-surface: "#f6f1fa"
+  download-surface: "#eae0f5"
+  notice: "#3d2856"
+  white: "#ffffff"
+typography:
+  display:
+    fontFamily: 'HwasaekHeading, "Noto Sans KR", "Malgun Gothic", sans-serif'
+    fontSize: "clamp(2.6rem, 4.4vw, 4.15rem)"
+    fontWeight: 700
+    lineHeight: 1.42
+    letterSpacing: "-0.04em"
+  headline:
+    fontFamily: 'HwasaekHeading, "Noto Sans KR", "Malgun Gothic", sans-serif'
+    fontSize: "clamp(2rem, 3.3vw, 3rem)"
+    fontWeight: 700
+    lineHeight: 1.4
+    letterSpacing: "-0.04em"
+  body:
+    fontFamily: '"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif'
+    fontSize: "1rem"
+    lineHeight: 1.85
+  feature-title:
+    fontSize: "1.23rem"
+    lineHeight: 1.5
+    letterSpacing: "-0.035em"
+  caption:
+    fontSize: "0.75rem"
+rounded:
+  surface: "24px"
+  pill: "100px"
+  phone: "32px"
+  notice: "14px"
+spacing:
+  small: "16px"
+  medium: "24px"
+  large: "30px"
+  mobile-section: "60px"
+components:
+  button-header:
+    backgroundColor: "transparent"
+    textColor: "{colors.purple}"
+    rounded: "{rounded.pill}"
+    padding: "13px 20px"
+  button-header-hover:
+    backgroundColor: "{colors.lavender}"
+  release-notice:
+    backgroundColor: "{colors.notice}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.notice}"
+    padding: "17px 24px"
+  phone-frame:
+    backgroundColor: "{colors.white}"
+    rounded: "{rounded.phone}"
+    width: "305px"
+  faq-summary:
+    padding: "23px 0"
+  step-number:
+    textColor: "{colors.purple}"
+    size: "30px"
+---
+
+# Design System: HWASAEK
+
+## Overview
+
+**Creative North Star: "화색 / HWASAEK"**
+
+Retain the existing purple identity and logo. Warm, pale surfaces frame the app's actual before/after results and Android capture. Korean copy is direct and concrete; imagery demonstrates the experience without fabricated endorsements.
+
+**Key Characteristics:**
+- Purple identity with lavender section surfaces.
+- Korean serif headlines paired with system Korean sans text.
+- Actual app evidence and a tactile comparison control.
+
+## Colors
+
+### Primary
+
+Purple carries the logo, emphasized headline, focus outlines and action text. Lavender supports hover and the color ribbon. Cosmetic swatches are illustrative content colors, not additional brand accents.
+
+### Neutral
+
+Paper is the page canvas; ink and muted purple-gray carry text. The line token separates feature rows and FAQ entries. The how and download surfaces group sections; the dark notice surface distinguishes temporary release feedback.
+
+## Typography
+
+The bundled `assets/heading.ttf` is the GowunBatang subset exposed as `HwasaekHeading`, loaded at weight 700 with `font-display: swap`. Only h1/h2 use it; body text uses the system Korean sans stack. Noto Sans KR is named as a fallback but is not downloaded by this site.
+
+The frontmatter captures the desktop hierarchy. At widths up to 1000px, the hero becomes 3rem; up to 760px it uses `clamp(2.15rem, 7.8vw, 3rem)` with line-height 1.45; up to 360px it becomes 2.05rem. Section headings have observed per-section overrides. Body copy is generally 0.83–1rem, with hero copy 0.87rem on mobile. The final stylesheet overrides keep supporting notes and footer links at 0.75rem across sizes; the brand's Latin line is 11px. Preserve Korean word boundaries and allow long strings to wrap.
+
+## Layout
+
+The centered container caps at 1160px with 48px outer gutters, then 32px up to 1000px and 20px up to 760px. Hero and feature areas use two columns; usage steps use three. At 760px these become single-column, the navigation hides, and the header keeps its brand and Android anchor. Header wrapping is allowed.
+
+Desktop section padding is approximately 70–105px; mobile sections generally use 48–66px. The hero uses 55px/50px vertical padding, increasing to 72px/64px from 1440px. Mobile hero padding is 34px/35px. Footer links wrap. Release feedback is fixed above the bottom safe area and constrained to the viewport minus 32px.
+
+## Elevation & Depth
+
+Most content is flat, separated by pale section fills and fine rules. Shadows are reserved for the phone frame, comparison handle and temporary release notice; exact values are in the sidecar. Hover-capable devices lift the Play badge by 2px without an animated transition. Reduced-motion mode disables smooth scrolling, transitions and animations.
+
+## Shapes
+
+The comparison has a rounded arch top (`46% 46%`) and modest bottom corners: 18px desktop, 14px mobile. The phone uses a 7px dark border, narrowing to 6px on mobile, with rounded clipping. Action outlines and photo labels are pills; numbered steps and cosmetic swatches are circles. The mobile app-image surround uses the surface radius.
+
+## Components
+
+### Actions and release state
+
+The Android header action is an outlined purple pill linking to the download section. It receives a lavender fill on hover; mobile padding is 11px/15px with a minimum height of 44px. Links and summaries have a purple 3px focus outline with 6px offset.
+
+Use the actual official Korean Google Play SVG, retaining its original colors and proportions. Its desktop width is 191px (57px HTML height); at 360px and below the CSS width becomes 180px. Keep the adjacent release status. The current configuration has an empty store URL: badge activation shows a polite live notice for 5500ms, with Escape dismissal, and opens no tab. Only a validated HTTPS `play.google.com/store/apps/details` URL with an `id` activates the external destination and updates status copy. Do not imply the app is already released.
+
+### Comparison
+
+Layer the actual before/after images under an invisible native range input (0–100, initial 50). A white divider and 48px circular handle show the split. Touch and keyboard operate the same input; value text announces both percentages. The whole comparison gets a 4px purple outline on keyboard focus. Retain the visible original/applied labels, instruction and sample-image disclosure.
+
+### App image and steps
+
+The actual Android screenshot sits inside the phone frame, capped at 305px desktop and 250px mobile. Numbered steps use a 30px outlined circle; the three desktop columns become a vertical sequence with the circle beside the text.
+
+### FAQ and navigation
+
+FAQ entries use native `details`/`summary` with horizontal dividers and a CSS plus/minus indicator. Summary text becomes purple on hover; focus remains visible. Answers remain readable without custom disclosure JavaScript. Desktop section links underline on hover; mobile omits this navigation rather than introducing a menu.
+
+### Accessibility
+
+Retain the focus-revealed skip link, semantic headings and landmarks, image descriptions, native disclosure controls, comparator label/help text, and polite release notice. All essential body content is present in HTML. Reduced motion also changes root scrolling to `auto`.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** reuse the existing logo, purple palette and actual app imagery.
+- **Do** preserve keyboard focus, native controls, sample disclosures and release-state feedback.
+- **Do** follow the final CSS cascade when extending responsive text and spacing.
+
+### Don't:
+- **Don't** fabricate download counts, reviews, release dates or supported features.
+- **Don't** distort or recolor the official Play badge.
+- **Don't** activate an empty store address or promise installation before release.

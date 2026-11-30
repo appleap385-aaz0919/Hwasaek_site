@@ -1,0 +1,13 @@
+.git
+.github
+.impeccable
+screenshots
+node_modules
+PRODUCT.md
+DESIGN.md
+README.md
+.env
+.env.*
+assets/before.png
+assets/after.png
+assets/app-screen.png

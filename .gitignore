@@ -1,0 +1,14 @@
+dist/
+node_modules/
+.vercel/
+.impeccable/review/
+.impeccable/badge-sources.json
+.impeccable/tmp/
+.impeccable/seed-output.txt
+screenshots/
+*.log
+.env
+.env.*
+
+.vercel
+.env*.local

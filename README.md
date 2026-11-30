@@ -1,0 +1,62 @@
+# 화색 앱 소개 웹사이트
+
+화색 Android 앱 홍보를 위한 한국어 원페이지 정적 웹사이트입니다. 기존 체험 서비스와 Android 앱은 이 저장소에서 변경하지 않습니다.
+
+- 대표 주소: https://hwasaek-site.vercel.app/
+- GitHub Pages: https://appleap385-aaz0919.github.io/Hwasaek_site/
+- 문의: appleap385@gmail.com
+- 설치 링크는 아직 비어 있습니다. 앱 검수가 끝나기 전에는 출시 준비 안내만 표시하며 새 창을 열지 않습니다.
+
+## 개발과 검증
+
+Node.js 22 이상을 사용합니다. 설치할 런타임 패키지는 없습니다.
+
+```powershell
+npm.cmd start
+npm.cmd run check
+npm.cmd run build
+npm.cmd run verify
+```
+
+미리보기 주소는 `http://127.0.0.1:4174/`입니다. 공개 사이트는 GitHub Pages와 Vercel에서 호스팅되므로 로컬 서버나 개인 PC가 필요하지 않습니다. 빌드 결과는 `dist/`이며 디자인 문서, 개발 스크립트, 원본 PNG 입력과 인증 파일은 공개 배포에 포함하지 않습니다.
+
+브라우저 검사는 로컬 Chrome과 CDP 9231을 사용합니다. 320·375·440·768·1440px에서 가로 넘침, 이미지/폰트 로드, 키보드 전후 비교, FAQ, 빈 스토어 링크의 안내, 추후 유효한 Google Play 링크 활성화, 임의 외부 주소 거부 및 정적 SEO를 검사합니다. 캡처와 결과는 `.impeccable/review/`에 저장하며 테스트 Chrome은 종료합니다. 원본 샘플 이미지·앱 결과·캡처를 WebP로 재인코딩하는 스크립트는 `scripts/prepare-assets.mjs`입니다. 사람의 외모를 생성하거나 광고용 가상 결과를 합성하지 않고 기존 앱 결과를 사용합니다. 이를 다시 실행하면 이미지 출처 메타데이터도 다시 기록해야 합니다.
+
+## Google Play 링크 연결
+
+출시 후 `site-config.js`의 `playStoreUrl`에 실제 승인된 URL을 입력하고 커밋·푸시합니다.
+
+```js
+window.HWASAEK_CONFIG={
+  playStoreUrl:'https://play.google.com/store/apps/details?id=app.hwasaek.android'
+};
+```
+
+위 주소는 패키지 기반 예시이며 아직 스토어 공개 여부를 보장하지 않습니다. 실제 페이지를 확인하고 입력해야 합니다. HTTPS `play.google.com/store/apps/details?id=…`만 활성화됩니다. 버튼에는 `target="_blank" rel="noopener noreferrer"`를 적용합니다. 출시 시에는 HTML·Open Graph·SoftwareApplication 설명에 남아 있는 출시 준비 문구도 실제 상태에 맞게 수정합니다. 가격·다운로드 수·평점·후기는 확인된 사실이 없으므로 기입하지 않았습니다.
+
+## SEO와 검색 등록
+
+핵심 설명과 FAQ는 정적 HTML이므로 JavaScript 없이도 크롤링할 수 있습니다. 한국어 제목·설명, 하나의 H1과 섹션별 제목, 이미지 대체 텍스트, canonical, Open Graph/Twitter 공유 이미지, WebSite/SoftwareApplication JSON-LD, robots.txt 및 sitemap.xml을 제공합니다. 앱 가격·평가를 꾸며 넣지 않았으므로 앱 리치 결과 노출을 보장하지 않습니다. FAQ 리치 결과를 약속하지 않습니다.
+
+대표 검색 주소는 Vercel이며 GitHub Pages는 같은 Vercel canonical을 사용하는 보조 주소입니다. 도메인을 바꾸면 HTML·정책 페이지·사이트맵·robots.txt·JSON-LD·공유 이미지 URL을 함께 바꿉니다. 소유 확인용 실제 토큰이 없으므로 임의의 Google/Naver 확인 태그는 넣지 않았습니다.
+
+배포 후 운영자 계정으로 다음을 수행합니다.
+
+1. Google Search Console에서 `https://hwasaek-site.vercel.app/` URL 접두어 속성을 추가하고 HTML 태그 또는 HTML 파일로 소유 확인합니다.
+2. `https://hwasaek-site.vercel.app/sitemap.xml`을 제출하고 홈 URL 검사를 통해 색인 생성을 요청합니다.
+3. 네이버 서치어드바이저에서 같은 호스트를 등록하고 제공된 HTML 태그 또는 파일로 소유 확인합니다.
+4. 사이트맵을 제출하고 수집·색인 상태를 확인합니다. 검색 반영 시간과 순위는 검색엔진이 결정합니다.
+
+사이트맵을 제출하는 것은 검색 순위나 즉시 색인 생성을 보장하지 않습니다. 개인정보나 얼굴 사진을 검색엔진에 제출하지 않습니다. 소개 사이트는 광고·분석 SDK를 사용하지 않습니다.
+
+## 이미지·폰트 출처
+
+- `logo.svg`: 기존 화색 프로젝트의 서비스 로고.
+- `before.webp`: 기존 샘플 인물 `assets/sample-portrait.png`.
+- `after.webp`: 기존 실제 렌더러 내보내기 `screenshots/real-makeup.png`.
+- `app-screen.webp`: Android 실제 실행 캡처 `screenshots/android/preload-toggle/android-editor.png`.
+- `social.png`: 위 실제 결과와 브랜드를 사용한 HTML 화면을 Chrome에서 1200×630으로 캡처한 공유 이미지.
+- `heading.ttf`: Google Fonts Gowun Batang 700, 필요한 한국어 제목 글자만 포함. SIL Open Font License는 `assets/OFL-GowunBatang.txt`에 동봉.
+- `google-play-ko.svg`: Google Partner Marketing Hub의 최신 한국어 공식 배지 `Badge_GetItOnGP_kokr_Digital_Fullcolor_GooglePlay`, 2026-11-30 다운로드. 원본 비율과 색상 유지. Google Play 및 로고는 Google LLC의 상표.
+
+공식 기준: [Google Play 배지](https://partnermarketinghub.withgoogle.com/brands/google-play/google-play/lockups-icons-badges/), [Google SEO 시작 가이드](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), [네이버 검색 최적화 안내](https://searchadvisor.naver.com/guide/seo-basic-intro).

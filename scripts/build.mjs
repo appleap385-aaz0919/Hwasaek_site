@@ -1,0 +1,12 @@
+import {mkdir,copyFile,cp,rm,access} from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const output=path.join(root,'dist');
+const files=['index.html','styles.css','site.js','site-config.js','robots.txt','sitemap.xml','privacy.html','terms.html'];
+for(const file of [...files,'assets/social.png','assets/before.webp','assets/after.webp','assets/app-screen.webp'])await access(path.join(root,file));
+if(path.dirname(output)!==root||path.basename(output)!=='dist')throw new Error('Invalid output path');
+await rm(output,{recursive:true,force:true});await mkdir(output);
+for(const file of files)await copyFile(path.join(root,file),path.join(output,file));
+await cp(path.join(root,'assets'),path.join(output,'assets'),{recursive:true,filter:source=>!source.endsWith('.json')&&!/\/(before|after|app-screen)\.png$/.test(source.replaceAll('\\','/'))});
+console.log('HWASAEK marketing site built in dist/');
