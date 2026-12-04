@@ -5,6 +5,14 @@
 - 대표 주소: https://hwasaek-site.vercel.app/
 - GitHub Pages: https://appleap385-aaz0919.github.io/Hwasaek_site/
 - 문의: appleap385@gmail.com
+
+## 토스 공개 링크 및 검색 공개 일정 · 2026-12-04
+
+- 사용자가 토스 미니앱 출시 완료를 확인했다. 공개 공유 링크는 https://tossminiapp.com/s/1es53ljg 이다.
+- HTTP 200과 최종 연결 주소 https://tossminiapp.com/d/hwasaek/launch?referrer=ext.appsintoss.public_web_detail_share_url 를 확인했다. 페이지 제목은 '화색 - 토스 미니앱', 앱 ID는 hwasaek, 제작자 소개는 '화색 운영팀'이다. 실제 iPhone/Android에서 링크를 눌러 전환하는 검증은 별도다.
+- 홈페이지의 검색 제외는 유지한다. Android 앱의 Google Play 정식 출시 후에만 noindex를 해제하고 Google Search Console 및 네이버 서치어드바이저의 소유 확인·사이트맵 제출을 진행한다. 토스 출시를 이유로 검색 허용으로 바꾸지 않는다.
+- 이후 사용자가 홈페이지 적용을 요청하여 첫 화면과 하단에 ‘토스에서 화색 사용하기’ 버튼을 추가했다. 두 버튼은 위 공개 링크를 새 창으로 열며 iPhone·Android 이용 안내와 FAQ를 함께 수정했다. Google Play 주소와 검색 제외 설정은 유지했다. 검색엔진 제출은 진행하지 않았다.
+- Chrome 320·375·440·768·1440px에서 버튼 크기·줄바꿈·가로 넘침, 새 창 열기, 비교 슬라이더의 터치·키보드 조작, FAQ 및 Google Play 대기 안내를 확인한다. 실제 단말에서 토스 앱으로 전환되는 동작은 별도 확인이 필요하다.
 - 설치 링크는 아직 비어 있습니다. 앱 검수가 끝나기 전에는 출시 준비 안내만 표시하며 새 창을 열지 않습니다.
 
 `main`에 푸시하면 연결된 Vercel 프로젝트 `hwasaek-site`와 GitHub Actions의 Pages 워크플로가 정적 사이트를 배포합니다. 기존 체험 서비스 `hwasaek.vercel.app`과 별도의 저장소·프로젝트입니다.

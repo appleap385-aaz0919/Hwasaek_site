@@ -36,6 +36,15 @@ summary{font-size:1.0625rem;padding-block:24px}
 }
 
 .brand small{font-size:11px}
+.toss-link{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:57px;padding:12px 20px;border-radius:10px;background:var(--purple);color:#fff;font-size:1rem;font-weight:700;line-height:1.5;touch-action:manipulation}
+.toss-link svg{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.toss-link:active{background:#421583}
+.availability-note{margin-top:16px;font-size:.875rem;line-height:1.75;color:#675273}
+.hero .hero-note{margin-top:8px}
+.download-section .download-group{flex-direction:row;gap:16px}
+.download-section .availability-note{font-size:.875rem;margin-top:16px}
+@media(hover:hover){.toss-link:hover{background:#481991}}
+@media(max-width:760px){.hero .download-group,.download-section .download-group{flex-direction:column;gap:12px}.toss-link{min-width:232px;max-width:100%}.availability-note{margin-top:14px}}
 .sample-colors{background:var(--lavender);padding-block:30px}
 .sample-colors h2{font:700 1.125rem/1.6 "Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:0}
 .sample-color-list{list-style:none;padding:0;margin:20px 0 16px;display:flex;flex-wrap:wrap;gap:22px 38px}

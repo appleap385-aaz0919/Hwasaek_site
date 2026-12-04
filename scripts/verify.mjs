@@ -9,6 +9,10 @@ assert.match(html,/<meta name="description"/);assert.match(html,/<link rel="cano
 assert(!html.includes('aggregateRating'));assert(!html.includes('href=""'));assert(!html.includes('github.com'));assert(!html.includes('hwasaek.vercel.app'));
 assert(!html.includes('사진을 저장할 때 광고를 봐야 하나요?'));assert(!html.includes('Android 출시 준비 중'));
 assert(html.includes('샘플에 적용한 색상'));assert(!html.includes('???'));
+assert.match(html,/<meta name="robots" content="noindex,follow">/);
+assert.equal((html.match(/href="https:\/\/tossminiapp.com\/s\/1es53ljg"/g)||[]).length,2,'Two public Toss links in static HTML');
+const vercel=JSON.parse(await readFile('vercel.json','utf8'));
+assert(vercel.headers.some(rule=>rule.headers.some(h=>h.key==='X-Robots-Tag'&&h.value.includes('noindex'))),'Keep noindex response header');
 for(const file of ['robots.txt','sitemap.xml','privacy.html','terms.html','assets/social.png','assets/google-play-ko.svg'])assert.equal((await fetch(new URL(file,base))).status,200,file);
 const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);assert(schema['@graph'].some(item=>item['@type']==='SoftwareApplication'));
 const results=[];
@@ -21,6 +25,8 @@ await browserTask(async({send,evaluate,navigate,errors,pause})=>{
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<768});
     await navigate(base);console.log('Page ready',width);await evaluate(imageReady);console.log('Images ready',width);await evaluate('document.fonts.ready');
     assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true,'Page overflow at '+width);
+    assert.equal(await evaluate("[...document.querySelectorAll('[data-toss-link]')].every(a=>{const r=a.getBoundingClientRect();return a.href==='https://tossminiapp.com/s/1es53ljg'&&a.target==='_blank'&&a.rel.includes('noopener')&&r.width>=44&&r.height>=44&&r.left>=0&&r.right<=innerWidth&&a.scrollWidth<=a.clientWidth})"),true,'Toss destination, safe new tab and readable touch target');
+    assert.equal(await evaluate("(()=>{const links=[...document.querySelector('.hero .download-group').children].map(a=>a.getBoundingClientRect());return links[0].right<=links[1].left||links[0].bottom<=links[1].top})()"),true,'Download actions do not overlap');
     assert.equal(await evaluate("document.fonts.check('700 32px HwasaekHeading')"),true,'Heading font');
     assert.equal(await evaluate("[...document.images].every(i=>i.complete&&i.naturalWidth>0)"),true);
     assert.equal(await evaluate("(()=>{const a=document.querySelector('.privacy-symbol').getBoundingClientRect(),b=document.querySelector('.privacy-symbol svg').getBoundingClientRect();return Math.abs((a.left+a.width/2)-(b.left+b.width/2))<1&&Math.abs((a.top+a.height/2)-(b.top+b.height/2))<1})()"),true,'Shield centered inside circle');
@@ -54,6 +60,15 @@ await browserTask(async({send,evaluate,navigate,errors,pause})=>{
     const first=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await writeFile(`${out}/${name}-first.png`,Buffer.from(first.data,'base64'));
     results.push({width,height,documentHeight:Math.ceil(metrics.cssContentSize.height),noOverflow:true,images:true,comparisonKeyboard:true,faq:true,blankStoreFeedback:true});
   }
+  await evaluate("document.querySelector('[data-toss-link]').click()");
+  let tossTab;
+  for(let attempt=0;attempt<30;attempt++){
+    tossTab=(await(await fetch('http://127.0.0.1:9231/json')).json()).find(t=>t.type==='page'&&t.url.startsWith('https://tossminiapp.com/'));
+    if(tossTab)break;
+    await pause(200);
+  }
+  assert(tossTab,'Toss button opens an actual separate browser tab');
+  await send('Target.closeTarget',{targetId:tossTab.id});
   assert.equal(errors.length,0,errors.join('\n'));
   // Verify future activation with actual script initialization and an overridden local config response.
   // Test URL activation in a fresh document without making a live store request.
