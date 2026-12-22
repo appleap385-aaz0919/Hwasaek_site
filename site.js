@@ -18,7 +18,7 @@
   const showNotice=event=>{event.preventDefault();notice.hidden=false;clearTimeout(timer);timer=setTimeout(()=>{notice.hidden=true;},5500);};
   document.querySelectorAll('[data-play-link]').forEach(link=>{
     if(storeUrl){link.href=storeUrl;link.removeAttribute('aria-disabled');link.removeAttribute('tabindex');link.removeAttribute('role');link.setAttribute('aria-label','Google Play에서 화색 설치 페이지 열기 (새 창)');}
-    else{link.addEventListener('click',showNotice);link.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){showNotice(event);}});}
+    else{link.removeAttribute('href');link.setAttribute('aria-disabled','true');link.setAttribute('tabindex','0');link.addEventListener('click',showNotice);link.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){showNotice(event);}});}
   });
   if(storeUrl){document.querySelectorAll('[data-launch-status]').forEach(label=>{label.textContent='Android에서 만나보세요';});document.querySelector('[data-release-answer]').textContent='토스 미니앱으로 이용하거나 Google Play에서 Android 앱을 설치할 수 있어요. 각 버튼을 누르면 이용 또는 설치 페이지가 새 창으로 열립니다.';}
   document.addEventListener('keydown',event=>{if(event.key==='Escape'){notice.hidden=true;clearTimeout(timer);}});

@@ -9,11 +9,11 @@ assert.match(html,/<meta name="description"/);assert.match(html,/<link rel="cano
 assert(!html.includes('aggregateRating'));assert(!html.includes('href=""'));assert(!html.includes('github.com'));assert(!html.includes('hwasaek.vercel.app'));
 assert(!html.includes('사진을 저장할 때 광고를 봐야 하나요?'));assert(!html.includes('Android 출시 준비 중'));
 assert(html.includes('샘플에 적용한 색상'));assert(!html.includes('???'));
-assert.match(html,/<meta name="robots" content="noindex,follow">/);
+assert.match(html,/<meta name="robots" content="index,follow">/);
 assert.equal((html.match(/href="https:\/\/tossminiapp.com\/s\/1es53ljg"/g)||[]).length,2,'Two public Toss links in static HTML');
 const vercel=JSON.parse(await readFile('vercel.json','utf8'));
-assert(vercel.headers.some(rule=>rule.headers.some(h=>h.key==='X-Robots-Tag'&&h.value.includes('noindex'))),'Keep noindex response header');
-for(const file of ['robots.txt','sitemap.xml','privacy.html','terms.html','assets/social.png','assets/google-play-ko.svg'])assert.equal((await fetch(new URL(file,base))).status,200,file);
+assert(!vercel.headers.some(rule=>rule.headers.some(h=>h.key==='X-Robots-Tag'&&h.value.includes('noindex'))),'Allow indexing');
+for(const file of ['robots.txt','app-ads.txt','sitemap.xml','privacy.html','terms.html','assets/social.png','assets/google-play-ko.svg'])assert.equal((await fetch(new URL(file,base))).status,200,file);
 const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);assert(schema['@graph'].some(item=>item['@type']==='SoftwareApplication'));
 const results=[];
 await browserTask(async({send,evaluate,navigate,errors,pause})=>{
@@ -31,11 +31,7 @@ await browserTask(async({send,evaluate,navigate,errors,pause})=>{
     assert.equal(await evaluate("[...document.images].every(i=>i.complete&&i.naturalWidth>0)"),true);
     assert.equal(await evaluate("(()=>{const a=document.querySelector('.privacy-symbol').getBoundingClientRect(),b=document.querySelector('.privacy-symbol svg').getBoundingClientRect();return Math.abs((a.left+a.width/2)-(b.left+b.width/2))<1&&Math.abs((a.top+a.height/2)-(b.top+b.height/2))<1})()"),true,'Shield centered inside circle');
     assert.equal(await evaluate("[...document.querySelectorAll('[data-play-link] img')].every(i=>i.alt==='Google Play'&&i.src.endsWith('google-play-button.svg'))"),true,'Google Play only button');
-    assert.equal(await evaluate("[...document.querySelectorAll('[data-play-link]')].every(a=>!a.hasAttribute('href')&&a.target==='_blank'&&a.rel.includes('noopener'))"),true,'Blank store configuration');
-    await evaluate("document.querySelector('[data-play-link]').click()");
-    assert.equal(await evaluate("document.getElementById('release-notice').hidden"),false,'Release feedback');
-    await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape'});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape'});
-    assert.equal(await evaluate("document.getElementById('release-notice').hidden"),true);
+    assert.equal(await evaluate("[...document.querySelectorAll('[data-play-link]')].every(a=>a.href==='https://play.google.com/store/apps/details?id=app.hwasaek.android'&&a.target==='_blank'&&a.rel.includes('noopener'))"),true,'Live Play links');
     await evaluate("document.getElementById('compare-slider').focus()");
     await send('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
     assert.equal(await evaluate("Number(document.getElementById('compare-slider').value)"),51);
@@ -81,4 +77,4 @@ await browserTask(async({send,evaluate,navigate,errors,pause})=>{
   assert.equal(await evaluate("[...document.querySelectorAll('[data-play-link]')].every(a=>!a.hasAttribute('href'))"),true,'Reject unrelated URL');
 });
 await writeFile(`${out}/verification.json`,JSON.stringify({date:new Date().toISOString(),base,results,futureStoreLink:true,invalidStoreUrlRejected:true,staticSeo:true},null,2));
-console.log(JSON.stringify({passed:true,widths:results.map(r=>r.width),storeUrl:'blank',futureStoreLink:true,staticSeo:true}));
+console.log(JSON.stringify({passed:true,widths:results.map(r=>r.width),storeUrl:'https://play.google.com/store/apps/details?id=app.hwasaek.android',futureStoreLink:true,staticSeo:true}));

@@ -21,7 +21,7 @@
         },
         {
           "key": "X-Robots-Tag",
-          "value": "noindex, follow"
+          "value": "index, follow"
         }
       ]
     }
