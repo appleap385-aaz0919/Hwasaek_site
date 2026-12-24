@@ -6,6 +6,8 @@ const out='.impeccable/review';await mkdir(out,{recursive:true});
 const html=await(await fetch(base)).text();
 assert.match(html,/<html lang="ko"/);assert.equal((html.match(/<h1[\s>]/g)||[]).length,1);
 assert.match(html,/<meta name="description"/);assert.match(html,/<link rel="canonical"/);
+const description=html.match(/<meta name="description" content="([^"]+)"/)[1];
+assert([...description].length<=80,'Keep the homepage description within Naver’s 80-character recommendation');
 assert(!html.includes('aggregateRating'));assert(!html.includes('href=""'));assert(!html.includes('github.com'));assert(!html.includes('hwasaek.vercel.app'));
 assert(!html.includes('사진을 저장할 때 광고를 봐야 하나요?'));assert(!html.includes('Android 출시 준비 중'));
 assert(html.includes('샘플에 적용한 색상'));assert(!html.includes('???'));
