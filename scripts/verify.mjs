@@ -4,6 +4,10 @@ import {browserTask} from './browser.mjs';
 const base=process.env.SITE_URL||'http://127.0.0.1:4174/';
 const out='.impeccable/review';await mkdir(out,{recursive:true});
 const html=await(await fetch(base)).text();
+assert(html.includes('href="hair-color.html"'));
+const guideUrl='https://hwasaek-site.vercel.app/hair-color.html';
+assert((await (await fetch(new URL('sitemap.xml',base))).text()).includes('<loc>'+guideUrl+'</loc>'));
+assert((await (await fetch(new URL('hair-color.html',base))).text()).includes('<link rel="canonical" href="'+guideUrl+'">'));
 assert.match(html,/<html lang="ko"/);assert.equal((html.match(/<h1[\s>]/g)||[]).length,1);
 assert.match(html,/<meta name="description"/);assert.match(html,/<link rel="canonical"/);
 const description=html.match(/<meta name="description" content="([^"]+)"/)[1];
@@ -25,6 +29,14 @@ await browserTask(async({send,evaluate,navigate,errors,pause})=>{
   for(const [width,height] of [[1440,1000],[375,812],[440,956],[768,1024],[320,760]]){
     console.log('Verify viewport',width);
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<768});
+    await navigate(new URL('hair-color.html',base).href);
+    assert(await evaluate("document.documentElement.scrollWidth<=innerWidth && document.querySelector('.after').naturalWidth>0 && document.querySelector('.after').offsetWidth>0"),'Hair guide layout '+width);
+    await evaluate("document.querySelector('label[for=original]').click()");
+    assert(await evaluate("document.querySelector('.before').offsetWidth>0 && document.querySelector('.after').offsetWidth===0"),'Original photo toggle');
+    assert(await evaluate(`document.querySelectorAll('.install').length===2 && [...document.querySelectorAll('.install')].every(link=>{
+      const u=new URL(link.href);
+      return u.origin==='https://play.google.com' && u.searchParams.get('id')==='app.hwasaek.android' && new URLSearchParams(u.searchParams.get('referrer')).get('utm_campaign')==='hair_color';
+    })`),'Guide Play links');
     await navigate(base);console.log('Page ready',width);await evaluate(imageReady);console.log('Images ready',width);await evaluate('document.fonts.ready');
     assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true,'Page overflow at '+width);
     assert.equal(await evaluate("[...document.querySelectorAll('[data-toss-link]')].every(a=>{const r=a.getBoundingClientRect();return a.href==='https://tossminiapp.com/s/1es53ljg'&&a.target==='_blank'&&a.rel.includes('noopener')&&r.width>=44&&r.height>=44&&r.left>=0&&r.right<=innerWidth&&a.scrollWidth<=a.clientWidth})"),true,'Toss destination, safe new tab and readable touch target');

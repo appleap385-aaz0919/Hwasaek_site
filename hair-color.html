@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>애쉬 브라운 vs 로즈 브라운 | 내 사진으로 염색 미리보기 · 화색</title>
+  <meta name="description" content="애쉬 브라운과 로즈 브라운의 색감 차이를 살펴보고, 화색에서 같은 사진으로 염색 전후를 비교하는 방법을 알아보세요.">
+  <link rel="canonical" href="https://hwasaek-site.vercel.app/hair-color.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="화색">
+  <meta property="og:title" content="애쉬 브라운과 로즈 브라운, 내 사진으로 비교하는 법">
+  <meta property="og:description" content="머리색을 바꾸기 전에 같은 사진으로 두 가지 브라운을 비교해 보세요.">
+  <meta property="og:url" content="https://hwasaek-site.vercel.app/hair-color.html">
+  <meta property="og:image" content="https://hwasaek-site.vercel.app/assets/social.png">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body{word-break:keep-all}
+    main,header,footer{width:min(1040px,90%);margin:auto}
+    header,footer{display:flex;align-items:center;justify-content:space-between;padding:24px 0}
+    header a,footer a,figure label{font-weight:700;color:var(--purple)}
+    header a:first-child{display:flex;align-items:center;gap:10px;font-size:22px}
+    .guide{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:5%;margin:4% 0 7%}
+    .guide h1{font:700 clamp(32px,4vw,52px)/1.28 HwasaekHeading,serif;letter-spacing:-.04em;margin:16px 0}
+    main p,main li,figcaption{line-height:1.75;color:#594d62}
+    .colors{display:flex;gap:12px;margin:24px 0}
+    .colors p{flex:1;font-size:15px}
+    .colors strong{display:block;color:var(--ink);font-size:17px}
+    .colors p:before{display:block;content:"";height:56px;border-radius:14px;background:var(--shade);margin-bottom:8px}
+    .install{display:inline-block;padding:14px 22px;border-radius:28px;background:var(--purple);color:white;font-weight:bold}
+    figure{position:relative;margin:0}
+    figure img{width:100%;height:auto;border-radius:26px;display:block}
+    figure input{position:absolute;opacity:0;width:1px;height:1px}
+    figure label{display:inline-block;padding:9px 16px;cursor:pointer;border-radius:24px;margin-bottom:12px}
+    input:checked+label{background:var(--lavender)}
+    input:focus-visible+label{outline:3px solid var(--purple)}
+    #original:checked~.after,#rose:checked~.before{display:none}
+    figcaption{font-size:14px;margin-top:12px}
+    .steps-guide{padding:clamp(22px,4vw,48px);border-radius:26px;background:#f6effb}
+    .steps-guide h2{font-size:clamp(22px,3vw,32px);line-height:1.4}
+    .steps-guide ol{padding-left:24px;list-style:decimal;margin:20px 0}
+    .steps-guide li{margin-bottom:12px}
+    .steps-guide p{margin-bottom:20px;font-size:15px}
+    @media(max-width:760px){.guide{display:block}figure{margin:28px 0}header,footer{font-size:14px}.colors strong{font-size:16px}}
+  </style>
+</head>
+<body>
+  <header><a href="./"><img src="assets/logo.svg" width="34" height="34" alt="">화색</a><a href="#try">사진으로 비교하는 법 ↓</a></header>
+  <main>
+    <section class="guide">
+      <div>
+        <strong>헤어 컬러 가이드</strong>
+        <h1>애쉬 브라운과<br>로즈 브라운의 차이</h1>
+        <p>붉은 기가 적은 갈색을 찾는다면 애쉬 브라운을, 빛을 받았을 때 장밋빛이 도는 갈색이 좋다면 로즈 브라운을 먼저 살펴보세요.</p>
+        <div class="colors">
+          <p style="--shade:#827a6e"><strong>애쉬 브라운</strong>회색빛이 섞인 갈색</p>
+          <p style="--shade:#a77580"><strong>로즈 브라운</strong>분홍빛이 섞인 갈색</p>
+        </div>
+        <a class="install" href="https://play.google.com/store/apps/details?id=app.hwasaek.android&amp;referrer=utm_source%3Dhwasaek_site%26utm_medium%3Dreferral%26utm_campaign%3Dhair_color">Google Play에서 화색 설치하기</a>
+      </div>
+      <figure aria-label="로즈 브라운과 메이크업 적용 전후">
+        <input type="radio" name="photo" id="original"><label for="original">원본</label>
+        <input type="radio" name="photo" id="rose" checked><label for="rose">로즈 브라운 + 메이크업</label>
+        <img class="before" src="assets/before.webp" width="960" height="960" alt="헤어 컬러와 메이크업을 적용하기 전">
+        <img class="after" src="assets/after.webp" width="960" height="960" alt="로즈 브라운 헤어 컬러와 메이크업을 적용한 같은 인물">
+        <figcaption>사진 위 버튼으로 전후를 비교해 보세요. 이 예시에는 립스틱과 눈 화장, 컬러 렌즈도 함께 적용했어요.</figcaption>
+      </figure>
+    </section>
+    <section class="steps-guide" id="try">
+      <h2>내 사진으로 염색 미리보기</h2>
+      <ol>
+        <li><strong>사진 한 장을 고르세요.</strong> 창가에서 얼굴과 머리카락이 함께 나온 사진이 좋아요. 머리카락과 배경의 색이 다르면 윤곽을 보기 쉬워요.</li>
+        <li><strong>머리색만 바꿔 보세요.</strong> 화색의 헤어 컬러에서 ‘애쉬’의 애쉬 브라운과 ‘포인트’의 로즈 브라운을 번갈아 선택하세요. 강도는 똑같이 맞추세요.</li>
+        <li><strong>얼굴 옆과 정수리를 따로 보세요.</strong> 얼굴 옆에서는 눈썹과의 조화를, 빛이 닿는 정수리에서는 회색빛과 붉은빛의 차이를 확인하세요.</li>
+      </ol>
+      <p>화색은 기기에서 사진을 처리해요. 앱의 색상표는 가상 색상이며 실제 염색 결과는 원래 머리색과 탈색 여부에 따라 달라져요. Android 앱에서 사진 저장 시 보상형 광고가 표시될 수 있어요.</p>
+      <a class="install" href="https://play.google.com/store/apps/details?id=app.hwasaek.android&amp;referrer=utm_source%3Dhwasaek_site%26utm_medium%3Dreferral%26utm_campaign%3Dhair_color">Android에서 화색 설치하기</a>
+    </section>
+  </main>
+  <footer><a href="./">← 화색 홈</a><a href="https://tossminiapp.com/s/1es53ljg">토스에서 화색 열기 ↗</a></footer>
+</body>
+</html>
