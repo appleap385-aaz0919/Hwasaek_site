@@ -29,3 +29,9 @@
 .beauty aside{margin:34px 0}
 .beauty small{display:block;line-height:1.6;font-size:14px;color:#615269}
 @media(max-width:760px){.beauty .lead{display:block}.beauty figure{margin:30px 0;padding:20px}.beauty header,.beauty footer{font-size:14px}.beauty .palette{padding:16px}.beauty .palette i{width:36%}.beauty .install{font-size:15px}.beauty p,.beauty li{font-size:16px}}
+
+.beauty .short-guide{display:flex;align-items:center;justify-content:space-between;gap:32px;margin:40px auto;padding:32px;border-radius:24px;background:#faf5f1}
+.beauty .short-guide video{width:min(250px,100%);height:auto;border-radius:18px}
+.beauty .short-guide summary{cursor:pointer;padding:12px 0}
+.beauty .short-guide .install{margin-top:18px}
+@media(max-width:760px){.beauty .short-guide{flex-direction:column;padding:18px;gap:22px}}

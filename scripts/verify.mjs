@@ -39,6 +39,20 @@ const sitemap=await (await fetch(new URL('sitemap.xml',base))).text();
 const guides=[...sitemap.matchAll(/<loc>https:\/\/hwasaek-site\.vercel\.app\/([\w-]+\.html)<\/loc>/g)]
   .map(m=>m[1]).filter(x=>!['privacy.html','terms.html','hair-color.html'].includes(x));
 assert.equal(new Set(guides).size,9);
+for (const name of [...guides,'hair-color.html']){
+  const clip='assets/clips/'+name.replace('.html','');
+  const markup=await (await fetch(new URL(name,base))).text();
+  assert(markup.includes('src="'+clip+'.mp4"') && markup.includes('poster="'+clip+'.webp"'));
+  const cta=markup.split('id="short"')[1].split('</section>')[0].match(/class="install" href="([^"]+)"/)[1];
+  const store=new URL(cta.replaceAll('&amp;','&'));
+  assert.equal(store.origin+store.pathname,'https://play.google.com/store/apps/details');
+  assert.equal(store.searchParams.get('id'),'app.hwasaek.android');
+  assert.equal(new URLSearchParams(store.searchParams.get('referrer')).get('utm_campaign'),'clip_'+name.split('.')[0]);
+  for (const ext of ['.mp4','.webp']){
+    const res=await fetch(new URL(clip+ext,base),{method:'HEAD'});
+    assert.equal(res.status,200,clip+ext);
+  }
+}
 const titles=new Set();
 for(const name of guides){
   const page=await fetch(new URL(name,base));
@@ -74,9 +88,9 @@ await browserTask(async({send,evaluate,navigate,errors,pause})=>{
     assert(await evaluate("document.documentElement.scrollWidth<=innerWidth && document.querySelector('.after').naturalWidth>0 && document.querySelector('.after').offsetWidth>0"),'Hair guide layout '+width);
     await evaluate("document.querySelector('label[for=original]').click()");
     assert(await evaluate("document.querySelector('.before').offsetWidth>0 && document.querySelector('.after').offsetWidth===0"),'Original photo toggle');
-    assert(await evaluate(`document.querySelectorAll('.install').length===2 && [...document.querySelectorAll('.install')].every(link=>{
+    assert(await evaluate(`document.querySelectorAll('.install').length===3 && [...document.querySelectorAll('.install')].every(link=>{
       const u=new URL(link.href);
-      return u.origin==='https://play.google.com' && u.searchParams.get('id')==='app.hwasaek.android' && new URLSearchParams(u.searchParams.get('referrer')).get('utm_campaign')==='hair_color';
+      return u.origin==='https://play.google.com' && u.searchParams.get('id')==='app.hwasaek.android' && new URLSearchParams(u.searchParams.get('referrer')).get('utm_campaign')===(link.closest('#short')?'clip_hair-color':'hair_color');
     })`),'Guide Play links');
     await navigate(base);console.log('Page ready',width);await evaluate(imageReady);console.log('Images ready',width);await evaluate('document.fonts.ready');
     assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth'),true,'Page overflow at '+width);
