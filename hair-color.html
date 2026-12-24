@@ -42,6 +42,10 @@
     .steps-guide li{margin-bottom:12px}
     .steps-guide p{margin-bottom:20px;font-size:15px}
     @media(max-width:760px){.guide{display:block}figure{margin:28px 0}header,footer{font-size:14px}.colors strong{font-size:16px}}
+    .brown-clip{display:flex;align-items:center;gap:clamp(24px,5vw,64px);margin:48px auto;max-width:850px}
+    .brown-clip video{width:min(270px,100%);height:auto;border-radius:22px;background:#fbf6ee}
+    .brown-clip p{line-height:1.8;word-break:keep-all}
+    @media(max-width:640px){.brown-clip{flex-direction:column;text-align:center}}
   </style>
 </head>
 <body>
@@ -65,6 +69,16 @@
         <img class="after" src="assets/after.webp" width="960" height="960" alt="로즈 브라운 헤어 컬러와 메이크업을 적용한 같은 인물">
         <figcaption>사진 위 버튼으로 전후를 비교해 보세요. 이 예시에는 립스틱과 눈 화장, 컬러 렌즈도 함께 적용했어요.</figcaption>
       </figure>
+    </section>
+    <section class="brown-clip" id="video" aria-labelledby="clip-title">
+      <div>
+        <h2 id="clip-title">13초로 보는 두 가지 브라운</h2>
+        <p>붉은 기가 적은 애쉬 브라운과 장밋빛 로즈 브라운을 나란히 살펴보세요. 영상에서 화색의 헤어 컬러 메뉴를 찾는 방법도 알려드려요.</p>
+        <a href="#try">내 사진으로 두 색을 비교하는 순서 ↓</a>
+      </div>
+      <video controls playsinline preload="none" aria-label="애쉬 브라운과 로즈 브라운 색상표 및 적용 방법, 무음" width="1080" height="1920" poster="assets/brown-cover.webp" src="assets/brown.mp4">
+        <a href="assets/brown.mp4">무음 영상 열기</a>
+      </video>
     </section>
     <section class="steps-guide" id="try">
       <h2>내 사진으로 염색 미리보기</h2>

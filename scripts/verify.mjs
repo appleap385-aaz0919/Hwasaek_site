@@ -3,8 +3,21 @@ import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {browserTask} from './browser.mjs';
 const base=process.env.SITE_URL||'http://127.0.0.1:4174/';
 const out='.impeccable/review';await mkdir(out,{recursive:true});
+const validPlayLink=(a,i)=>{
+  const u=new URL(a.href);
+  const tags=new URLSearchParams(u.searchParams.get('referrer'));
+  u.searchParams.delete('referrer');
+  return u.href==='https://play.google.com/store/apps/details?id=app.hwasaek.android' && tags.get('utm_source')==='hwasaek_site' &&
+    tags.get('utm_medium')==='referral' && tags.get('utm_campaign')===['home_hero','home_footer'][i];
+};
 const html=await(await fetch(base)).text();
+const staticLinks=[...html.matchAll(/data-play-link [^>]*href="([^"]+)"/g)];
+assert.equal(staticLinks.length,2);
+staticLinks.forEach((m,i)=>assert(validPlayLink({href:m[1].replace('&amp;','&')},i)));
 assert(html.includes('href="hair-color.html"'));
+const videoResponse=await fetch(new URL('assets/brown.mp4',base));
+assert(videoResponse.ok && videoResponse.headers.get('content-type').startsWith('video/mp4'));
+assert((await videoResponse.arrayBuffer()).byteLength>100000);
 const guideUrl='https://hwasaek-site.vercel.app/hair-color.html';
 assert((await (await fetch(new URL('sitemap.xml',base))).text()).includes('<loc>'+guideUrl+'</loc>'));
 assert((await (await fetch(new URL('hair-color.html',base))).text()).includes('<link rel="canonical" href="'+guideUrl+'">'));
@@ -73,7 +86,7 @@ await browserTask(async({send,evaluate,navigate,errors,pause})=>{
     assert.equal(await evaluate("[...document.images].every(i=>i.complete&&i.naturalWidth>0)"),true);
     assert.equal(await evaluate("(()=>{const a=document.querySelector('.privacy-symbol').getBoundingClientRect(),b=document.querySelector('.privacy-symbol svg').getBoundingClientRect();return Math.abs((a.left+a.width/2)-(b.left+b.width/2))<1&&Math.abs((a.top+a.height/2)-(b.top+b.height/2))<1})()"),true,'Shield centered inside circle');
     assert.equal(await evaluate("[...document.querySelectorAll('[data-play-link] img')].every(i=>i.alt==='Google Play'&&i.src.endsWith('google-play-button.svg'))"),true,'Google Play only button');
-    assert.equal(await evaluate("[...document.querySelectorAll('[data-play-link]')].every(a=>a.href==='https://play.google.com/store/apps/details?id=app.hwasaek.android'&&a.target==='_blank'&&a.rel.includes('noopener'))"),true,'Live Play links');
+    assert.equal(await evaluate("([...document.querySelectorAll('[data-play-link]')].length===2) && [...document.querySelectorAll('[data-play-link]')].every((a,i)=>("+validPlayLink+")(a,i)&&a.target==='_blank'&&a.rel.includes('noopener'))"),true,'Live Play links');
     await evaluate("document.getElementById('compare-slider').focus()");
     await send('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});
     assert.equal(await evaluate("Number(document.getElementById('compare-slider').value)"),51);
@@ -113,7 +126,7 @@ await browserTask(async({send,evaluate,navigate,errors,pause})=>{
   const source=await readFile('site.js','utf8');
   await send('Page.setDocumentContent',{frameId:(await send('Page.getFrameTree')).frameTree.frame.id,html:html.replace('<script src="site-config.js" defer></script>','').replace('<script src="site.js" defer></script>','')});
   await evaluate("window.HWASAEK_CONFIG={playStoreUrl:'https://play.google.com/store/apps/details?id=app.hwasaek.android'}");await evaluate(source);
-  assert.equal(await evaluate("[...document.querySelectorAll('[data-play-link]')].every(a=>a.href==='https://play.google.com/store/apps/details?id=app.hwasaek.android'&&a.target==='_blank'&&!a.hasAttribute('aria-disabled'))"),true,'Future store URL initialization');
+  assert.equal(await evaluate("([...document.querySelectorAll('[data-play-link]')].length===2) && [...document.querySelectorAll('[data-play-link]')].every((a,i)=>("+validPlayLink+")(a,i)&&a.target==='_blank'&&!a.hasAttribute('aria-disabled'))"),true,'Future store URL initialization');
   await evaluate("window.HWASAEK_CONFIG={playStoreUrl:'https://example.com/'}");
   await send('Page.setDocumentContent',{frameId:(await send('Page.getFrameTree')).frameTree.frame.id,html:html.replace('<script src="site-config.js" defer></script>','').replace('<script src="site.js" defer></script>','')});await evaluate(source);
   assert.equal(await evaluate("[...document.querySelectorAll('[data-play-link]')].every(a=>!a.hasAttribute('href'))"),true,'Reject unrelated URL');
