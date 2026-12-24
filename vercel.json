@@ -3,6 +3,9 @@
   "framework": null,
   "buildCommand": "npm run check && npm run build",
   "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/favicon.ico", "destination": "/assets/logo.svg" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
