@@ -4,6 +4,7 @@ import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const output=path.join(root,'dist');
 const files=['index.html','hair-color.html','styles.css','site.js','site-config.js','robots.txt','app-ads.txt','google3369156e85c9ffe2.html','sitemap.xml','privacy.html','terms.html'];
+files.push('guides.css','lipstick.html','foundation.html','personal-color.html','color-lens.html','dark-hair.html','blush.html','eyeshadow.html','interview.html','wedding.html');
 for(const file of [...files,'assets/social.png','assets/before.webp','assets/after.webp','assets/app-screen.webp'])await access(path.join(root,file));
 if(path.dirname(output)!==root||path.basename(output)!=='dist')throw new Error('Invalid output path');
 await rm(output,{recursive:true,force:true});await mkdir(output);

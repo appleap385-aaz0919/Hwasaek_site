@@ -22,6 +22,26 @@ assert(!vercel.headers.some(rule=>rule.headers.some(h=>h.key==='X-Robots-Tag'&&h
 for(const file of ['robots.txt','app-ads.txt','sitemap.xml','privacy.html','terms.html','assets/social.png','assets/google-play-ko.svg'])assert.equal((await fetch(new URL(file,base))).status,200,file);
 const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);assert(schema['@graph'].some(item=>item['@type']==='SoftwareApplication'));
 const results=[];
+const sitemap=await (await fetch(new URL('sitemap.xml',base))).text();
+const guides=[...sitemap.matchAll(/<loc>https:\/\/hwasaek-site\.vercel\.app\/([\w-]+\.html)<\/loc>/g)]
+  .map(m=>m[1]).filter(x=>!['privacy.html','terms.html','hair-color.html'].includes(x));
+assert.equal(new Set(guides).size,9);
+const titles=new Set();
+for(const name of guides){
+  const page=await fetch(new URL(name,base));
+  assert.equal(page.status,200,name);
+  const source=await page.text();
+  assert(html.includes('href="'+name+'"'),name);
+  assert(source.includes('rel="canonical" href="https://hwasaek-site.vercel.app/'+name+'"'));
+  titles.add(source.match(/<title>(.+?)<\/title>/)[1]);
+  assert(source.match(/name="description" content="([^"]+)"/)[1].length<=80);
+  const link=new URL(source.match(/class="install" href="([^"]+)"/)[1].replaceAll('&amp;','&'));
+  assert.equal(link.origin+link.pathname,'https://play.google.com/store/apps/details');
+  assert.equal(link.searchParams.get('id'),'app.hwasaek.android');
+  assert.equal(new URLSearchParams(link.searchParams.get('referrer')).get('utm_campaign'),name.split('.')[0]);
+  for(const [,target] of source.matchAll(/href="([\w-]+\.html)"/g))assert(guides.includes(target)||target==='hair-color.html');
+}
+assert.equal(titles.size,guides.length);
 await browserTask(async({send,evaluate,navigate,errors,pause})=>{
   await send('Network.enable');
   // The public site ships all assets locally and must not call the app or an ad SDK.
@@ -29,6 +49,14 @@ await browserTask(async({send,evaluate,navigate,errors,pause})=>{
   for(const [width,height] of [[1440,1000],[375,812],[440,956],[768,1024],[320,760]]){
     console.log('Verify viewport',width);
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<768});
+    if(width===320||width===1440)for(const file of guides){
+      await navigate(new URL(file,base).href);
+      assert(await evaluate(`(()=>{
+        const panel=document.querySelector('.palette'),before=getComputedStyle(panel).backgroundColor;
+        document.querySelector('label[for=dark]').click();
+        return getComputedStyle(panel).backgroundColor!==before && document.documentElement.scrollWidth<=innerWidth;
+      })()`),file+' at '+width);
+    }
     await navigate(new URL('hair-color.html',base).href);
     assert(await evaluate("document.documentElement.scrollWidth<=innerWidth && document.querySelector('.after').naturalWidth>0 && document.querySelector('.after').offsetWidth>0"),'Hair guide layout '+width);
     await evaluate("document.querySelector('label[for=original]').click()");
